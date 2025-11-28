@@ -1,0 +1,70 @@
+﻿@*@{
+    ViewBag.Title = "DatVe";
+    Layout = "~/Views/Shared/Layout_MayBay.cshtml";
+   
+}
+
+
+@using VeMayBay.Models;
+@model DatVe
+
+
+
+
+            
+<div>
+    <h3>Chuyến bay đi</h3>
+    @if(Model.ChuyenBayDi != null)
+    {
+        var chuyenBayDi = Model.ChuyenBayDi;
+        <p>Mã chuyến bay: @chuyenBayDi.MACB</p>
+        <p>Điểm đi: @chuyenBayDi.TENCB</p>
+    }
+</div>
+
+<div>
+    <h3>Chuyến bay về</h3>
+    @if(Model.ChuyenBayVe != null)
+    {
+        var chuyenBayVe = Model.ChuyenBayVe;
+        <p>Mã chuyến bay: @chuyenBayVe.MACB</p>
+        <p>Điểm đến: @chuyenBayVe.TENCB</p>
+    }
+</div>
+
+
+
+
+        <div>
+            <h2>Thông Tin Hành Khách</h2>
+            @if (Model.HanhKhachNguoiLon != null && Model.HanhKhachNguoiLon.Any())
+            {
+                <h3>Người lớn:</h3>
+                <ul>
+                    @foreach (var khach in Model.HanhKhachNguoiLon)
+                    {
+                        <li>@khach.DanhXung @khach.TenDem @khach.Ten - Ngày sinh: @khach.NgaySinh.ToShortDateString()</li>
+                    }
+                </ul>
+            }
+            @if (Model.HanhKhachTreEm != null && Model.HanhKhachTreEm.Any())
+            {
+                <h3>Trẻ em:</h3>
+                <ul>
+                    @foreach (var khach in Model.HanhKhachTreEm)
+                    {
+                        <li>@khach.DanhXung @khach.TenDem @khach.Ten - Ngày sinh: @khach.NgaySinh.ToShortDateString()</li>
+                    }
+                </ul>
+            }
+            @if (Model.HanhKhachTreEmDuoi2 != null && Model.HanhKhachTreEmDuoi2.Any())
+            {
+                <h3>Trẻ sơ sinh:</h3>
+                <ul>
+                    @foreach (var khach in Model.HanhKhachTreEmDuoi2)
+                    {
+                        <li>@khach.DanhXung @khach.TenDem @khach.Ten - Ngày sinh: @khach.NgaySinh.ToShortDateString()</li>
+                    }
+                </ul>
+            }
+        </div>*@

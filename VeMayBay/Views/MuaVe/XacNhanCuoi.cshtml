@@ -1,0 +1,76 @@
+﻿@using VeMayBay.Models;
+@{
+    ViewBag.Title = "Xác Nhận Cuối";
+    Layout = "~/Views/Shared/Layout_MayBay.cshtml";
+
+    // Lấy thông tin từ Session
+    var chuyenBay = Session["ChuyenBayDaChon"] as ChuyenBayDaChon;
+    var listHanhKhach = Session["ListHanhKhach"] as List<HanhKhach>;
+}
+
+<h2 style="text-align:center; color:#4CAF50; font-family:Arial, sans-serif;">Thông tin vé</h2>
+
+<div style="max-width:900px; margin:20px auto; padding:20px; border:1px solid #ddd; border-radius:8px; background-color:#f9f9f9;">
+    <div>
+        <h3 style="color:#4CAF50; font-family:Arial, sans-serif;">Thông Tin Chuyến Bay</h3>
+        @if (chuyenBay != null)
+        {
+            <p><strong>Mã chuyến bay:</strong> @chuyenBay.ChuyenBayId</p>
+            <p><strong>Địa điểm :</strong> @chuyenBay.ChuyenBayName</p>
+            <p><strong>Thời lượng :</strong> @chuyenBay.ThoiLuong</p>
+            <p><strong>Ngày bay:</strong> @chuyenBay.NgayBay</p>
+            <p><strong>Sân bay đi:</strong> @chuyenBay.SanBayDi</p>
+            <p><strong>Sân bay đến:</strong> @chuyenBay.SanBayDen</p>
+            <p><strong>Hạng vé:</strong> @chuyenBay.HangVeId</p>
+            <p><strong>Tổng tiền:</strong> @chuyenBay.TongTien</p>
+        }
+        else
+        {
+            <p>Không có thông tin chuyến bay.</p>
+        }
+    </div>
+
+    <div style="margin-top:20px;">
+        <h3 style="color:#4CAF50; font-family:Arial, sans-serif;">Danh Sách Hành Khách</h3>
+        @if (listHanhKhach != null && listHanhKhach.Any())
+        {
+            <table style="width:100%; border-collapse:collapse; margin-top:10px; font-family:Arial, sans-serif; text-align:left;">
+                <thead>
+                    <tr style="background-color:#4CAF50; color:white;">
+                        <th style="padding:10px; border:1px solid #ddd;">#</th>
+                        <th style="padding:10px; border:1px solid #ddd;">Họ và Tên</th>
+                        <th style="padding:10px; border:1px solid #ddd;">CMND/CCCD</th>
+                        <th style="padding:10px; border:1px solid #ddd;">Ngày Sinh</th>
+                        <th style="padding:10px; border:1px solid #ddd;">Số Điện Thoại</th>
+                        <th style="padding:10px; border:1px solid #ddd;">Số Kiện Hành Lý</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @for (int i = 0; i < listHanhKhach.Count; i++)
+                    {
+                        var hanhKhach = listHanhKhach[i];
+                        <tr style="background-color:@(i % 2 == 0 ? "#f9f9f9" : "white");">
+                            <td style="padding:10px; border:1px solid #ddd;">@(i + 1)</td>
+                            <td style="padding:10px; border:1px solid #ddd;">@hanhKhach.HoTen</td>
+                            <td style="padding:10px; border:1px solid #ddd;">@hanhKhach.CCCD</td>
+                            <td style="padding:10px; border:1px solid #ddd;">@hanhKhach.NgaySinh.ToString("dd/MM/yyyy")</td>
+                            <td style="padding:10px; border:1px solid #ddd;">@hanhKhach.SDT</td>
+                            <td style="padding:10px; border:1px solid #ddd;">@hanhKhach.KienHanhLy</td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        }
+        else
+        {
+            <p>Không có thông tin hành khách.</p>
+        }
+    </div>
+
+    <h2 style="text-align:right; color:#4CAF50; margin-top:20px;">Thành tiền: @Session["TongThanhTien"]</h2>
+
+    <!-- Nút Gửi Dữ Liệu -->
+    <form method="get" action="/MuaVe/Dat" style="text-align:center; margin-top:20px;">
+        <button type="submit" style="padding:10px 20px; background-color:#4CAF50; color:white; border:none; border-radius:5px; cursor:pointer; font-size:16px;">Xác nhận đặt vé</button>
+    </form>
+</div>

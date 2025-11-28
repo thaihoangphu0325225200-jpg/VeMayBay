@@ -1,0 +1,16 @@
+﻿@{
+    ViewBag.Title = "ThongTinCB";
+    Layout = "~/Views/Shared/Layout_MayBay.cshtml";
+}
+
+<h2>ThongTinCB</h2>
+@using VeMayBay.Models;
+@model ChuyenBayDaChon
+
+<h2>Thông tin chuyến bay đã chọn</h2>
+<p>Chuyến bay: @Model.ChuyenBayName</p>
+<p>Hạng vé: @Model.HangVeName</p>
+<p>Giá vé: @Model.GiaVe</p>
+<p>Tổng tiền: @Model.TongTien</p>
+<p>Giờ khởi hành: @Model.GioKhoiHanh</p>
+<p>Giờ hạ cánh: @Model.GioHaCanh</p>

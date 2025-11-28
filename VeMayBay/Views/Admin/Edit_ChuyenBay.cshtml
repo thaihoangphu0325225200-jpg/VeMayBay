@@ -1,0 +1,140 @@
+﻿@using VeMayBay.Models;
+@model CHUYENBAY
+
+@{
+    ViewBag.Title = "Edit_ChuyenBay";
+    Layout = "~/Views/Shared/Layout_Admin.cshtml";
+}
+<style>
+    /* Container chính */
+    form {
+        max-width: 600px;
+        margin: 20px auto;
+        padding: 20px;
+        border: 1px solid #ddd;
+        border-radius: 8px;
+        background-color: #f9f9f9;
+        box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    }
+
+    /* Tiêu đề */
+    h2 {
+        text-align: center;
+        color: #333;
+        font-size: 24px;
+        margin-bottom: 20px;
+        font-family: Arial, sans-serif;
+    }
+
+    /* Nhãn */
+    form label {
+        display: block;
+        margin-bottom: 5px;
+        font-weight: bold;
+        color: #555;
+    }
+
+    /* Input và Select */
+    form input[type="text"],
+    form select,
+    form input[type="file"] {
+        width: 100%;
+        padding: 8px;
+        margin-bottom: 15px;
+        border: 1px solid #ccc;
+        border-radius: 4px;
+        font-size: 14px;
+        box-sizing: border-box;
+        background-color: #fff;
+    }
+
+        /* Input tập trung */
+        form input:focus,
+        form select:focus {
+            border-color: #007bff;
+            outline: none;
+            box-shadow: 0 0 5px rgba(0, 123, 255, 0.5);
+        }
+
+    /* Nút Submit */
+    form button[type="submit"] {
+        width: 100%;
+        padding: 10px;
+        background-color: #007bff;
+        color: #fff;
+        border: none;
+        border-radius: 4px;
+        font-size: 16px;
+        cursor: pointer;
+        transition: background-color 0.3s ease;
+    }
+
+        /* Nút hover */
+        form button[type="submit"]:hover {
+            background-color: #0056b3;
+        }
+
+</style>
+
+<h2>Chỉnh sửa Chuyến Bay</h2>
+
+@using (Html.BeginForm("Edit_ChuyenBay", "Admin", FormMethod.Post, new { enctype = "multipart/form-data" }))
+{
+    @Html.AntiForgeryToken()
+
+    @Html.HiddenFor(m => m.MACB)
+
+    <div>
+        <label for="MAMAYBAY">Mã Máy Bay</label>
+        @Html.TextBoxFor(m => m.MAMAYBAY)
+    </div>
+
+    <div>
+        <label for="TENCB">Tên Chuyến Bay</label>
+        @Html.TextBoxFor(m => m.TENCB)
+    </div>
+
+    <div>
+        <label for="ID_SB_DI">Sân Bay Đi</label>
+        @Html.DropDownListFor(m => m.ID_SB_DI, (SelectList)ViewBag.SanBayDiList, "Chọn Sân Bay Đi")
+    </div>
+
+    <div>
+        <label for="ID_SB_DEN">Sân Bay Đến</label>
+        @Html.DropDownListFor(m => m.ID_SB_DEN, (SelectList)ViewBag.SanBayDenList, "Chọn Sân Bay Đến")
+    </div>
+
+    <div>
+        <label for="GIO_KHOIHANH">Giờ Khởi Hành</label>
+        @Html.TextBoxFor(m => m.GIO_KHOIHANH)
+    </div>
+
+    <div>
+        <label for="GIO_HACANH">Giờ Hạ Cánh</label>
+        @Html.TextBoxFor(m => m.GIO_HACANH)
+    </div>
+
+    <div>
+        <label for="THOILUONGBAY">Thời Lượng Bay</label>
+        @Html.TextBoxFor(m => m.THOILUONGBAY)
+    </div>
+
+    <div>
+        <label for="NGAYBAY">Ngày Bay</label>
+        @Html.TextBoxFor(m => m.NGAYBAY)
+    </div>
+
+    <div>
+        <label for="GIA_COBAN">Giá Cơ Bản</label>
+        @Html.TextBoxFor(m => m.GIA_COBAN)
+    </div>
+    
+    <div>
+        @Html.LabelFor(m=>m.ANHBIA, "Ảnh Bìa", htmlAttributes: new { @class = "control-label col-md-2" })
+        <input type="file" name="AnhBia" />
+    </div>
+    
+   
+
+    <button type="submit">Cập Nhật</button>
+}

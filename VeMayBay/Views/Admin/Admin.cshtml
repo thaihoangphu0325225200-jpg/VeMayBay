@@ -1,0 +1,122 @@
+﻿@{
+    Layout = null;
+}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard</title>
+    <link rel="stylesheet" href="styles.css">
+
+    <style>
+        /* General styles */
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+        }
+
+        .header {
+            background-color: #4CAF50;
+            color: white;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px 20px;
+        }
+
+            .header h1 {
+                margin: 0;
+            }
+
+            .header .user-info {
+                display: flex;
+                align-items: center;
+                gap: 10px;
+            }
+
+            .header button {
+                background-color: white;
+                color: #4CAF50;
+                border: none;
+                padding: 5px 10px;
+                border-radius: 5px;
+                cursor: pointer;
+            }
+
+                .header button:hover {
+                    background-color: #ddd;
+                }
+
+        /* Layout styles */
+        .container {
+            display: flex;
+            height: calc(100vh - 50px); /* Full height minus header height */
+        }
+
+        .menu {
+            width: 200px;
+            background-color: #f4f4f4;
+            border-right: 1px solid #ddd;
+            padding: 20px;
+        }
+
+            .menu ul {
+                list-style-type: none;
+                padding: 0;
+            }
+
+            .menu li {
+                margin: 15px 0;
+            }
+
+            .menu a {
+                text-decoration: none;
+                color: #333;
+                font-weight: bold;
+            }
+
+                .menu a:hover {
+                    color: #4CAF50;
+                }
+
+        .content {
+            flex-grow: 1;
+            padding: 20px;
+        }
+
+            .content h2 {
+                margin-top: 0;
+            }
+
+    </style>
+</head>
+
+<body>
+    <header class="header">
+        <h1>Admin Dashboard</h1>
+        <div class="user-info">
+            <span>Welcome, Admin</span>
+            <button>Logout</button>
+        </div>
+    </header>
+    <div class="container">
+        <aside class="menu">
+            <ul>
+                <li><a href="#dashboard">Dashboard</a></li>
+                <li><a href="#users">User Management</a></li>
+                <li><a href="#orders">Order Management</a></li>
+                <li><a href="#products">Product Management</a></li>
+                <li><a href="#reports">Reports</a></li>
+                <li><a href="#settings">Settings</a></li>
+            </ul>
+        </aside>
+        <main class="content">
+            <h2>Welcome to the Admin Panel</h2>
+            <p>Here you can manage all the aspects of the system.</p>
+        </main>
+    </div>
+</body>
+</html>
+

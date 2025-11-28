@@ -1,0 +1,77 @@
+﻿@{
+    ViewBag.Title = "XacNhan";
+    Layout = "~/Views/Shared/Layout_MayBay.cshtml";
+}
+
+<h2 style="text-align: center; color: #2c3e50; font-family: Arial, sans-serif;">Xác Nhận</h2>
+
+@using VeMayBay.Models;
+@model ChuyenBayDaChon
+
+<div style="max-width: 800px; margin: 0 auto; font-family: Arial, sans-serif;">
+    @using (Html.BeginForm("XacNhanThongTinHK", "MuaVe", FormMethod.Get))
+    {
+        <div style="border: 1px solid #ddd; border-radius: 10px; padding: 20px; background-color: #f9f9f9;">
+            <h2 style="color: #34495e;">Kiểm tra Thông tin chuyến bay đã chọn</h2>
+
+            <table style="width: 100%; border-collapse: collapse;">
+                <tr style="background-color: #f2f2f2;">
+                    <th style="text-align: left; padding: 10px;">Thông tin</th>
+                    <th style="text-align: left; padding: 10px;">Chi tiết</th>
+                </tr>
+                <tr>
+                    <td style="padding: 10px; border-bottom: 1px solid #ddd;">Chuyến bay:</td>
+                    <td style="padding: 10px; border-bottom: 1px solid #ddd;">@Model.ChuyenBayName</td>
+                </tr>
+                <tr>
+                    <td style="padding: 10px; border-bottom: 1px solid #ddd;">Sân bay đi:</td>
+                    <td style="padding: 10px; border-bottom: 1px solid #ddd;">@Model.SanBayDi</td>
+                </tr>
+                <tr>
+                    <td style="padding: 10px; border-bottom: 1px solid #ddd;">Sân bay đến:</td>
+                    <td style="padding: 10px; border-bottom: 1px solid #ddd;">@Model.SanBayDen</td>
+                </tr>
+                <tr>
+                    <td style="padding: 10px; border-bottom: 1px solid #ddd;">Hạng vé:</td>
+                    <td style="padding: 10px; border-bottom: 1px solid #ddd;">@Model.HangVeName</td>
+                </tr>
+                <tr>
+                    <td style="padding: 10px; border-bottom: 1px solid #ddd;">Giá vé:</td>
+                    <td style="padding: 10px; border-bottom: 1px solid #ddd;">@Model.GiaVe</td>
+                </tr>
+                <tr>
+                    <td style="padding: 10px; border-bottom: 1px solid #ddd;">Tổng tiền:</td>
+                    <td style="padding: 10px; border-bottom: 1px solid #ddd;">@Model.TongTien</td>
+                </tr>
+                <tr>
+                    <td style="padding: 10px; border-bottom: 1px solid #ddd;">Giờ khởi hành:</td>
+                    <td style="padding: 10px; border-bottom: 1px solid #ddd;">@Model.GioKhoiHanh</td>
+                </tr>
+                <tr>
+                    <td style="padding: 10px; border-bottom: 1px solid #ddd;">Giờ hạ cánh:</td>
+                    <td style="padding: 10px; border-bottom: 1px solid #ddd;">@Model.GioHaCanh</td>
+                </tr>
+                <tr>
+                    <td style="padding: 10px; border-bottom: 1px solid #ddd;">Ngày bay:</td>
+                    <td style="padding: 10px; border-bottom: 1px solid #ddd;">@Model.NgayBay</td>
+                </tr>
+                <tr>
+                    <td style="padding: 10px; border-bottom: 1px solid #ddd;">Số lượng hành khách:</td>
+                    <td style="padding: 10px; border-bottom: 1px solid #ddd;">@Model.SoLuongHanhKhach</td>
+                </tr>
+                <tr>
+                    <td style="padding: 10px; border-bottom: 1px solid #ddd;">Thời lượng:</td>
+                    <td style="padding: 10px; border-bottom: 1px solid #ddd;">@Model.ThoiLuong</td>
+                </tr>
+            </table>
+
+            <div style="text-align: center; margin-top: 20px;">
+                <button type="submit" style="background-color: #4CAF50; color: white; padding: 10px 20px; border: none; border-radius: 5px; cursor: pointer; font-size: 16px;">Xác nhận thông tin và tiếp tục</button>
+            </div>
+        </div>
+    }
+
+    <div style="text-align: center; margin-top: 20px;">
+        <h2>@Html.ActionLink("Điền thông tin hành khách", "ThongTinHanhKhach", "MuaVe", null, new { style = "text-decoration: none; color: #3498db;" })</h2>
+    </div>
+</div>

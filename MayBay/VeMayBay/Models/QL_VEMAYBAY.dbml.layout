@@ -1,0 +1,182 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<ordesignerObjectsDiagram dslVersion="1.0.0.0" absoluteBounds="0, 0, 16.75, 14.875" name="QL_VEMAYBAY">
+  <DataContextMoniker Name="/QL_VEMAYBAYDataContext" />
+  <nestedChildShapes>
+    <classShape Id="f3bd7414-2ac4-4e77-80f7-746b1c732b5f" absoluteBounds="14.5, 0.75, 2, 2.3478011067708335">
+      <DataClassMoniker Name="/QL_VEMAYBAYDataContext/CHITIET_VE" />
+      <nestedChildShapes>
+        <elementListCompartment Id="49cfb948-f386-404a-bd51-6c8b7a6d5c99" absoluteBounds="14.515, 1.21, 1.9700000000000002, 1.7878011067708335" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <classShape Id="113b226a-0e89-4cdc-be2d-885dfdeb28b9" absoluteBounds="11.75, 3.5, 2, 2.9247054036458322">
+      <DataClassMoniker Name="/QL_VEMAYBAYDataContext/CHUYENBAY" />
+      <nestedChildShapes>
+        <elementListCompartment Id="72e75aaa-79de-4edf-9672-cd523c10ba2d" absoluteBounds="11.765, 3.96, 1.9700000000000002, 2.364705403645833" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <classShape Id="1902cd47-5b6d-4be5-bf71-3a8e61ac4f0e" absoluteBounds="11.75, 7.5, 2, 1.7708968098958326">
+      <DataClassMoniker Name="/QL_VEMAYBAYDataContext/DONDATVE" />
+      <nestedChildShapes>
+        <elementListCompartment Id="155fbc37-51b2-4b21-a332-28dc3229464f" absoluteBounds="11.765, 7.96, 1.9700000000000002, 1.2108968098958333" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <classShape Id="1c6af9fa-fb17-4bc9-9d3e-a3199f6418a8" absoluteBounds="14.5, 4.125, 2, 1.5785953776041666">
+      <DataClassMoniker Name="/QL_VEMAYBAYDataContext/GIAHANGVE" />
+      <nestedChildShapes>
+        <elementListCompartment Id="3f78b628-43eb-41a6-896b-be315b1244dd" absoluteBounds="14.515, 4.585, 1.9700000000000002, 1.0185953776041665" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <classShape Id="8cbb1576-b069-44e4-b192-e592d06d26cf" absoluteBounds="11.75, 10.125, 2, 1.7708968098958344">
+      <DataClassMoniker Name="/QL_VEMAYBAYDataContext/HANGVE" />
+      <nestedChildShapes>
+        <elementListCompartment Id="76f071dc-4ed9-4bd6-afd1-4d42834b2a65" absoluteBounds="11.765, 10.585, 1.9700000000000002, 1.2108968098958333" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <classShape Id="6f4c27ba-19e6-46da-a746-d048756c03af" absoluteBounds="11.75, 12.625, 2, 1.9631982421874987">
+      <DataClassMoniker Name="/QL_VEMAYBAYDataContext/KHACHHANG" />
+      <nestedChildShapes>
+        <elementListCompartment Id="2d3841b9-677d-4c3d-a19f-3b5605005bd1" absoluteBounds="11.765, 13.085, 1.9700000000000002, 1.4031982421875" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <classShape Id="96954f53-8261-460e-a720-cd95ac2d1986" absoluteBounds="0.75, 4.375, 2, 1.1939925130208335">
+      <DataClassMoniker Name="/QL_VEMAYBAYDataContext/KHUVUC" />
+      <nestedChildShapes>
+        <elementListCompartment Id="a998c0e1-4c49-483e-be21-529be65c688c" absoluteBounds="0.765, 4.835, 1.9700000000000002, 0.63399251302083326" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <classShape Id="718c7c48-4ac5-45cf-a27b-92c6b961b2ce" absoluteBounds="9, 10.5, 2, 1.1939925130208344">
+      <DataClassMoniker Name="/QL_VEMAYBAYDataContext/LOAIHANGVE" />
+      <nestedChildShapes>
+        <elementListCompartment Id="4d6d0770-3dea-410a-863b-1b6ad5310d8e" absoluteBounds="9.015, 10.96, 1.9700000000000002, 0.63399251302083326" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <classShape Id="cbe0f489-2e70-4289-b165-b558c5323e73" absoluteBounds="0.75, 2.25, 2, 1.1939925130208335">
+      <DataClassMoniker Name="/QL_VEMAYBAYDataContext/LOAIVE" />
+      <nestedChildShapes>
+        <elementListCompartment Id="23eb480f-919f-487d-b90d-90e01f4a2f14" absoluteBounds="0.765, 2.71, 1.9700000000000002, 0.63399251302083326" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <classShape Id="70aff6fd-3210-4db2-8f07-d8b2bac1b0b0" absoluteBounds="3.5, 4.25, 2, 1.3862939453125005">
+      <DataClassMoniker Name="/QL_VEMAYBAYDataContext/QUOCGIA" />
+      <nestedChildShapes>
+        <elementListCompartment Id="8adc20c2-f669-40a6-a4e3-0baf2397de6c" absoluteBounds="3.515, 4.71, 1.9700000000000002, 0.8262939453125" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <classShape Id="a74ff7e5-9631-4713-9339-fbe129c9c8b9" absoluteBounds="9, 4.125, 2, 1.5785953776041666">
+      <DataClassMoniker Name="/QL_VEMAYBAYDataContext/SANBAY" />
+      <nestedChildShapes>
+        <elementListCompartment Id="1fde7a1e-2cdf-4ec9-9a65-41a944bf93d9" absoluteBounds="9.015, 4.585, 1.9700000000000002, 1.0185953776041665" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <classShape Id="0386506f-0e8f-442f-b5fa-f04d805da86d" absoluteBounds="9, 7.5, 2, 1.9631982421875005">
+      <DataClassMoniker Name="/QL_VEMAYBAYDataContext/TAIKHOAN" />
+      <nestedChildShapes>
+        <elementListCompartment Id="9dcc7ce8-05d7-40f9-b0fb-45341850b17c" absoluteBounds="9.015, 7.96, 1.9700000000000002, 1.4031982421875" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <classShape Id="fdd5e97b-4263-4cf9-9c0e-9205b8ad1b00" absoluteBounds="6.25, 4.25, 2, 1.3862939453125005">
+      <DataClassMoniker Name="/QL_VEMAYBAYDataContext/THANHPHO" />
+      <nestedChildShapes>
+        <elementListCompartment Id="ee61021a-edcd-49b4-9687-0cf82169bd5b" absoluteBounds="6.265, 4.71, 1.9700000000000002, 0.8262939453125" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <associationConnector edgePoints="[(12.75 : 3.5); (12.75 : 1.92390055338542); (14.2291666666667 : 1.92390055338542 : JumpStart); (14.3958333333333 : 1.92390055338542 : JumpEnd); (14.5 : 1.92390055338542)]" fixedFrom="Algorithm" fixedTo="Algorithm">
+      <AssociationMoniker Name="/QL_VEMAYBAYDataContext/CHUYENBAY/CHUYENBAY_CHITIET_VE" />
+      <nodes>
+        <classShapeMoniker Id="113b226a-0e89-4cdc-be2d-885dfdeb28b9" />
+        <classShapeMoniker Id="f3bd7414-2ac4-4e77-80f7-746b1c732b5f" />
+      </nodes>
+    </associationConnector>
+    <associationConnector edgePoints="[(13.75 : 7.5); (14.125 : 7.125); (14.125 : 2.54210283007813); (14.2291666666667 : 2.54210283007812 : JumpStart); (14.3958333333333 : 2.54210283007813 : JumpEnd); (14.5 : 2.54210283007813)]" fixedFrom="NotFixed" fixedTo="Algorithm">
+      <AssociationMoniker Name="/QL_VEMAYBAYDataContext/DONDATVE/DONDATVE_CHITIET_VE" />
+      <nodes>
+        <classShapeMoniker Id="1902cd47-5b6d-4be5-bf71-3a8e61ac4f0e" />
+        <classShapeMoniker Id="f3bd7414-2ac4-4e77-80f7-746b1c732b5f" />
+      </nodes>
+    </associationConnector>
+    <associationConnector edgePoints="[(13.75 : 4.91429768880208); (14.0416666666667 : 4.91429768880208 : JumpStart); (14.3958333333333 : 4.91429768880208 : JumpEnd); (14.5 : 4.91429768880208)]" fixedFrom="Algorithm" fixedTo="Algorithm">
+      <AssociationMoniker Name="/QL_VEMAYBAYDataContext/CHUYENBAY/CHUYENBAY_GIAHANGVE" />
+      <nodes>
+        <classShapeMoniker Id="113b226a-0e89-4cdc-be2d-885dfdeb28b9" />
+        <classShapeMoniker Id="1c6af9fa-fb17-4bc9-9d3e-a3199f6418a8" />
+      </nodes>
+    </associationConnector>
+    <associationConnector edgePoints="[(13.75 : 10.1862992741887); (14.1285744349011 : 9.80772483928758 : JumpStart); (14.2464255650989 : 9.68987370908982 : JumpEnd); (14.3125 : 9.6237992741887); (14.3125 : 1.30569827669271); (14.5 : 1.30569827669271)]" fixedFrom="NotFixed" fixedTo="Algorithm">
+      <AssociationMoniker Name="/QL_VEMAYBAYDataContext/HANGVE/HANGVE_CHITIET_VE" />
+      <nodes>
+        <classShapeMoniker Id="8cbb1576-b069-44e4-b192-e592d06d26cf" />
+        <classShapeMoniker Id="f3bd7414-2ac4-4e77-80f7-746b1c732b5f" />
+      </nodes>
+    </associationConnector>
+    <associationConnector edgePoints="[(13.75 : 11.0723505420423); (14.1041666666667 : 11.0723505420423 : JumpStart); (14.2708333333333 : 11.0723505420423 : JumpEnd); (15.5 : 11.0723505420423); (15.5 : 5.70359537760417)]" fixedFrom="Algorithm" fixedTo="Algorithm">
+      <AssociationMoniker Name="/QL_VEMAYBAYDataContext/HANGVE/HANGVE_GIAHANGVE" />
+      <nodes>
+        <classShapeMoniker Id="8cbb1576-b069-44e4-b192-e592d06d26cf" />
+        <classShapeMoniker Id="1c6af9fa-fb17-4bc9-9d3e-a3199f6418a8" />
+      </nodes>
+    </associationConnector>
+    <associationConnector edgePoints="[(13.75 : 12.6869152522536); (14.1875 : 12.2494152522536); (14.1875 : 2.85120396842448); (14.2291666666667 : 2.85120396842448 : JumpStart); (14.3958333333333 : 2.85120396842448 : JumpEnd); (14.5 : 2.85120396842448)]" fixedFrom="NotFixed" fixedTo="Algorithm">
+      <AssociationMoniker Name="/QL_VEMAYBAYDataContext/KHACHHANG/KHACHHANG_CHITIET_VE" />
+      <nodes>
+        <classShapeMoniker Id="6f4c27ba-19e6-46da-a746-d048756c03af" />
+        <classShapeMoniker Id="f3bd7414-2ac4-4e77-80f7-746b1c732b5f" />
+      </nodes>
+    </associationConnector>
+    <associationConnector edgePoints="[(11 : 11.0969962565104); (11.2916666666667 : 11.0969962565104 : JumpStart); (11.4583333333333 : 11.0969962565104 : JumpEnd); (11.75 : 11.0969962565104)]" fixedFrom="Algorithm" fixedTo="Algorithm">
+      <AssociationMoniker Name="/QL_VEMAYBAYDataContext/LOAIHANGVE/LOAIHANGVE_HANGVE" />
+      <nodes>
+        <classShapeMoniker Id="718c7c48-4ac5-45cf-a27b-92c6b961b2ce" />
+        <classShapeMoniker Id="8cbb1576-b069-44e4-b192-e592d06d26cf" />
+      </nodes>
+    </associationConnector>
+    <associationConnector edgePoints="[(2.75 : 4.97199625651042); (3.5 : 4.97199625651042)]" fixedFrom="Algorithm" fixedTo="Algorithm">
+      <AssociationMoniker Name="/QL_VEMAYBAYDataContext/KHUVUC/KHUVUC_QUOCGIA" />
+      <nodes>
+        <classShapeMoniker Id="96954f53-8261-460e-a720-cd95ac2d1986" />
+        <classShapeMoniker Id="70aff6fd-3210-4db2-8f07-d8b2bac1b0b0" />
+      </nodes>
+    </associationConnector>
+    <associationConnector edgePoints="[(11 : 4.91429768880208); (11.75 : 4.91429768880208)]" fixedFrom="Algorithm" fixedTo="Algorithm">
+      <AssociationMoniker Name="/QL_VEMAYBAYDataContext/SANBAY/SANBAY_CHUYENBAY" />
+      <nodes>
+        <classShapeMoniker Id="a74ff7e5-9631-4713-9339-fbe129c9c8b9" />
+        <classShapeMoniker Id="113b226a-0e89-4cdc-be2d-885dfdeb28b9" />
+      </nodes>
+    </associationConnector>
+    <associationConnector edgePoints="[(11 : 4.45714884440104); (11.75 : 4.45714884440104)]" fixedFrom="Algorithm" fixedTo="Algorithm">
+      <AssociationMoniker Name="/QL_VEMAYBAYDataContext/SANBAY/SANBAY_CHUYENBAY1" />
+      <nodes>
+        <classShapeMoniker Id="a74ff7e5-9631-4713-9339-fbe129c9c8b9" />
+        <classShapeMoniker Id="113b226a-0e89-4cdc-be2d-885dfdeb28b9" />
+      </nodes>
+    </associationConnector>
+    <associationConnector edgePoints="[(11 : 8.38544840494792); (11.75 : 8.38544840494792)]" fixedFrom="Algorithm" fixedTo="Algorithm">
+      <AssociationMoniker Name="/QL_VEMAYBAYDataContext/TAIKHOAN/TAIKHOAN_DONDATVE" />
+      <nodes>
+        <classShapeMoniker Id="0386506f-0e8f-442f-b5fa-f04d805da86d" />
+        <classShapeMoniker Id="1902cd47-5b6d-4be5-bf71-3a8e61ac4f0e" />
+      </nodes>
+    </associationConnector>
+    <associationConnector edgePoints="[(11 : 9.4631982421875); (11.375 : 9.8381982421875); (11.375 : 13.6065991210937); (11.75 : 13.6065991210937)]" fixedFrom="NotFixed" fixedTo="Algorithm">
+      <AssociationMoniker Name="/QL_VEMAYBAYDataContext/TAIKHOAN/TAIKHOAN_KHACHHANG" />
+      <nodes>
+        <classShapeMoniker Id="0386506f-0e8f-442f-b5fa-f04d805da86d" />
+        <classShapeMoniker Id="6f4c27ba-19e6-46da-a746-d048756c03af" />
+      </nodes>
+    </associationConnector>
+    <associationConnector edgePoints="[(8.25 : 4.94314697265625); (9 : 4.94314697265625)]" fixedFrom="Algorithm" fixedTo="Algorithm">
+      <AssociationMoniker Name="/QL_VEMAYBAYDataContext/THANHPHO/THANHPHO_SANBAY" />
+      <nodes>
+        <classShapeMoniker Id="fdd5e97b-4263-4cf9-9c0e-9205b8ad1b00" />
+        <classShapeMoniker Id="a74ff7e5-9631-4713-9339-fbe129c9c8b9" />
+      </nodes>
+    </associationConnector>
+    <associationConnector edgePoints="[(5.5 : 4.94314697265625); (6.25 : 4.94314697265625)]" fixedFrom="Algorithm" fixedTo="Algorithm">
+      <AssociationMoniker Name="/QL_VEMAYBAYDataContext/QUOCGIA/QUOCGIA_THANHPHO" />
+      <nodes>
+        <classShapeMoniker Id="70aff6fd-3210-4db2-8f07-d8b2bac1b0b0" />
+        <classShapeMoniker Id="fdd5e97b-4263-4cf9-9c0e-9205b8ad1b00" />
+      </nodes>
+    </associationConnector>
+  </nestedChildShapes>
+</ordesignerObjectsDiagram>

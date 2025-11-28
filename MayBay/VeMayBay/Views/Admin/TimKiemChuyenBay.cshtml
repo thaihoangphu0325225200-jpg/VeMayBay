@@ -1,0 +1,123 @@
+﻿@{
+    ViewBag.Title = "TimKiemChuyenBay";
+    Layout = "~/Views/Shared/Layout_Admin.cshtml";
+}
+
+<h2>TimKiemChuyenBay</h2>
+
+@using VeMayBay.Models;
+@model List<CHUYENBAY>
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Danh Sách Chuyến Bay</title>
+    <style>
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th, td {
+            border: 1px solid #ddd;
+            padding: 8px;
+            text-align: center;
+        }
+
+        th {
+            background-color: #4CAF50;
+            color: white;
+        }
+
+        .actions button {
+            margin: 0 5px;
+            padding: 5px 10px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        .edit {
+            background-color: #4CAF50;
+            color: white;
+        }
+
+        .delete {
+            background-color: #f44336;
+            color: white;
+        }
+
+            .edit:hover, .delete:hover {
+                opacity: 0.8;
+            }
+    </style>
+</head>
+<body>
+    @if (TempData["Error"] != null)
+    {
+        <p style="color: red">@TempData["Error"]</p>
+    }
+    @if (TempData["Success"] != null)
+    {
+        <p style="color: green">@TempData["Success"]</p>
+    }
+
+    <form method="get" action="@Url.Action("TimKiemChuyenBay", "Admin")" style="margin-bottom: 20px;">
+        <input type="text" name="searchQuery" placeholder="Nhập tên chuyến bay..." value="@Request.QueryString["searchQuery"]" style="padding: 5px; width: 300px;">
+        <button type="submit" style="padding: 5px 10px; background-color: #4CAF50; color: white; border: none; border-radius: 5px;">Tìm kiếm</button>
+    </form>
+    @if (!Model.Any())
+    {
+        <p style="color: red; font-weight: bold;">Không tìm thấy chuyến bay nào phù hợp với từ khóa "<strong>@Request.QueryString["searchQuery"]</strong>".</p>
+    }
+
+    <a href="@Url.Action("CreateChuyenBay", "Admin")" class="btn btn-add">Thêm chuyến bay</a>
+    <h1>Danh Sách Chuyến Bay</h1>
+    <table>
+        <thead>
+            <tr>
+                <th>Ảnh</th>
+                <th>Mã Chuyến Bay</th>
+                <th>Mã Máy Bay</th>
+                <th>Tên Chuyến Bay</th>
+                <th>Sân Bay Đi</th>
+                <th>Sân Bay Đến</th>
+                <th>Giờ Khởi Hành</th>
+                <th>Giờ Hạ Cánh</th>
+                <th>Thời Lượng Bay</th>
+                <th>Ngày Bay</th>
+                <th>Giá Cơ Bản</th>
+                <th>Hành Động</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var chuyenBay in Model)
+            {
+                <tr>
+                    <td><img src="/assets/img/@chuyenBay.ANHBIA" style="width: 60px" /></td>
+                    <td>@chuyenBay.MACB</td>
+                    <td>@chuyenBay.MAMAYBAY</td>
+                    <td>@chuyenBay.TENCB</td>
+                    <td>@chuyenBay.ID_SB_DI</td>
+                    <td>@chuyenBay.ID_SB_DEN</td>
+                    <td>@chuyenBay.GIO_KHOIHANH</td>
+                    <td>@chuyenBay.GIO_HACANH</td>
+                    <td>@chuyenBay.THOILUONGBAY</td>
+                    <td>@chuyenBay.NGAYBAY</td>
+                    <td>@chuyenBay.GIA_COBAN</td>
+                    <td class="actions">
+                        <button onclick="window.location.href = '@Url.Action("Check", "Admin", new { id = chuyenBay.MACB.Trim() })'">Check</button>
+                        <button onclick="window.location.href = '@Url.Action("Edit_ChuyenBay", "Admin", new { id = chuyenBay.MACB.Trim() })'">Edit</button>
+                        @*<button onclick="window.location.href = '@Url.Action("Detail_Sach", "Admin", new { id = chuyenBay.MACB })'">Details</button>*@
+                        <button onclick="if (confirm('Bạn có chắc chắn muốn xóa không?')) { window.location.href = '@Url.Action("DeleteChuyenBay", "Admin", new { id = chuyenBay.MACB.Trim() })' }">Xóa</button>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+
+
+</body>
+</html>

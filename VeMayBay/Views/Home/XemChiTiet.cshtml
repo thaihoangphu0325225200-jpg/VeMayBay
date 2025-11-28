@@ -1,0 +1,38 @@
+﻿@using VeMayBay.Models
+@model CHUYENBAY
+@{
+    ViewBag.Title = "XemChiTiet";
+    Layout = "~/Views/Shared/Layout_MayBay.cshtml";
+}
+
+<h2>XemChiTiet</h2>
+<div style="display: flex">
+    <div>
+        <img src="/assets/img/@Model.ANHBIA" />
+    </div>
+
+    <div style="margin-left: 20px">
+        <h2>@Model.TENCB</h2>
+        <h2>Sân bay khởi hành:@Model.SanBayDi.TENSB </h2>
+        <h2>Sân bay hạ cánh:@Model.SanBayDen.TENSB </h2>
+        <h2>Giờ khởi hành:@Model.GIO_KHOIHANH </h2>
+        <h2>Giờ hạ cánh:@Model.GIO_HACANH </h2>
+        <h2>Giá: @Model.GIA_COBAN </h2>
+        <h2>Ngày bay: @Model.NGAYBAY </h2>
+    </div>
+
+
+
+</div>
+<div>
+    @*<a href="@Url.Action("ThemGioHang", "GioHang", new { @pma = Model.MaSach, @url = Request.Url.ToString() })">
+            <input type="submit" value="MUA NGAY" />
+        </a>*@
+
+    <div>
+        <button>
+            @Html.ActionLink("Quay lại", "TrangChu", "Home", null, new { @class = "btn btn-primary" })
+        </button>
+    </div>
+</div>
+

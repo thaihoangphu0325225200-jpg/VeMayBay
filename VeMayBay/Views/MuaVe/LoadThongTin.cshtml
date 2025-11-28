@@ -1,0 +1,393 @@
+﻿@using VeMayBay.Models;
+@{
+    ViewBag.Title = "LoadThongTin";
+    Layout = "~/Views/Shared/Layout_MayBay.cshtml";
+    var lst1 = ViewData["KhuVuc"] as List<KHUVUC>;
+    var lst2 = ViewData["QuocGia"] as List<QUOCGIA>;
+    var lst3 = ViewData["ThanhPho"] as List<THANHPHO>;
+    var lst4 = ViewData["SanBay"] as List<SANBAY>;
+}
+
+
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Flight Search Form with Regions</title>
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f7f7f7;
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+        }
+
+        .form-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 20px;
+            width: 100%;
+            max-width: 900px;
+            background-color: #fff;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            margin: 0 auto; /* Căn giữa theo chiều ngang */
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        label {
+            font-size: 14px;
+            color: #555;
+        }
+
+        select, input[type="text"], input[type="date"], input[type="number"] {
+            padding: 10px;
+            font-size: 14px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            width: 100%;
+        }
+
+        .passenger-input-label {
+            display: block;
+            font-size: 14px;
+            text-align: center;
+            padding: 10px;
+            background-color: #fff;
+            cursor: pointer;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+        }
+
+        .dropdown {
+            display: none;
+            background-color: #fff;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            padding: 10px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+            position: absolute;
+            z-index: 1000px;
+        }
+
+        .dropdown-content label {
+            display: flex;
+            justify-content: space-between;
+            font-size: 14px;
+            margin: 5px 0;
+        }
+
+        .menu {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            background-color: #fff;
+            position: absolute;
+            top: 300px;
+            z-index: 10;
+            width: 250px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+        }
+
+            .menu li {
+                padding: 10px;
+                background-color: #2A95BF;
+                color: white;
+                cursor: pointer;
+                font-weight: bold;
+            }
+
+                .menu li:hover {
+                    background-color: #1a6c89;
+                }
+
+                .menu li ul {
+                    list-style: none;
+                    padding: 0;
+                    margin-top: 0;
+                    background-color: #f9f9f9;
+                    display: none;
+                    position: absolute;
+                    left: 100%;
+                    top: 0;
+                    width: 200px;
+                }
+
+                .menu li:hover > ul {
+                    display: block;
+                }
+
+                .menu li ul li {
+                    padding: 10px;
+                    background-color: #d0d0ff;
+                    color: #2A95BF;
+                }
+
+        .promo-code {
+            display: block;
+            font-size: 16px;
+            text-align: center;
+            margin-top: 20px;
+            color: #2A95BF;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+            .promo-code:hover {
+                color: #1a6c89;
+            }
+
+        /* Phần chứa các nút */
+        .button-group {
+            display: flex;
+            gap: 10px; /* Khoảng cách giữa các nút */
+            justify-content: center; /* Căn giữa các nút theo chiều ngang */
+            align-items: center; /* Căn giữa các nút theo chiều dọc */
+            margin-bottom: 20px;
+        }
+
+            /* Các nút */
+            .button-group button {
+                padding: 10px 20px;
+                border: 2px solid #dcdcdc;
+                border-radius: 30px;
+                background-color: #f0f0f0;
+                font-size: 16px;
+                cursor: pointer;
+                color: #333;
+                outline: none;
+                transition: background-color 0.3s ease, color 0.3s ease;
+            }
+
+            /* Nút đang được chọn */
+            .button-group .active {
+                background-color: #007b8f;
+                color: white;
+                border-color: #007b8f;
+            }
+
+            /* Hiệu ứng khi di chuột vào */
+            .button-group button:hover {
+                background-color: #d0e6e8; /* Màu nền khi rê chuột vào */
+                color: #007b8f;
+                border-color: #007b8f;
+                border-bottom: 1px solid blue;
+            }
+    </style>
+</head>
+<body>
+    <div class="button-group">
+        <button id="roundTripButton" onclick="setActive(this); toggleReturnDate(true);" class="active">Khứ hồi</button>
+        <button id="oneWayButton" onclick="setActive(this); toggleReturnDate(false);">Một chiều</button>
+        <button onclick="setActive(this)">Nhiều chặng</button>
+
+
+    </div>
+    
+    @using (Html.BeginForm("ChuyenBayTimDuoc", "MuaVe", FormMethod.Get))
+    {
+        <input type="hidden" id="tripType" name="tripType" value="roundTrip">
+        <div class="form-container">
+            <!-- Từ (From) -->
+            <div class="form-group">
+                <label for="from">Từ</label>
+                <input type="text" id="from" name="from" class="form-control" readonly placeholder="Chọn từ menu" />
+                <ul class="menu">
+                    @foreach (var kv in lst1)
+                    {
+                        <li>
+                            @kv.TENKV
+                            <ul>
+                                @foreach (var qg in lst2.Where(q => q.MAKV == kv.MAKV))
+                                {
+                                    <li>
+                                        @qg.TENQG
+                                        <ul>
+                                            @foreach (var tp in lst3.Where(t => t.MAQG == qg.MAQG))
+                                            {
+                                                <li class="airport">
+                                                    <span>@tp.TENTP</span>
+                                                    @foreach (var sb in lst4.Where(s => s.MATP == tp.MATP))
+                                                    {
+                                                        <span class="airport-code">(@sb.MASB.Trim())</span>
+                                                    }
+                                                </li>
+                                            }
+                                        </ul>
+                                    </li>
+                                }
+                            </ul>
+                        </li>
+                    }
+                </ul>
+            </div>
+
+            <!-- Đến (To) -->
+            <div class="form-group">
+                <label for="to">Đến</label>
+                <input type="text" id="to" name="to" class="form-control" readonly placeholder="Chọn từ menu" />
+                <ul class="menu">
+                    @foreach (var kv in lst1)
+                    {
+                        <li>
+                            @kv.TENKV
+                            <ul>
+                                @foreach (var qg in lst2.Where(q => q.MAKV == kv.MAKV))
+                                {
+                                    <li>
+                                        @qg.TENQG
+                                        <ul>
+                                            @foreach (var tp in lst3.Where(t => t.MAQG == qg.MAQG))
+                                            {
+                                                <li class="airport">
+                                                    <span>@tp.TENTP </span>
+                                                    @foreach (var sb in lst4.Where(s => s.MATP == tp.MATP))
+                                                    {
+                                                        <span class="airport-code">(@sb.MASB.Trim())</span>
+                                                    }
+                                                </li>
+                                            }
+                                        </ul>
+                                    </li>
+                                }
+                            </ul>
+                        </li>
+                    }
+                </ul>
+            </div>
+
+            <!-- Các trường khác -->
+            <div class="form-group">
+                <label for="departure-date">Ngày đi</label>
+                <input type="date" id="departure-date" name="ngaydi" min="@DateTime.Now.ToString("yyyy-MM-dd")">>
+            </div>
+            <div class="form-group" id="returnDateContainer">
+                <label for="return-date">Ngày về</label>
+                <input type="date" id="return-date" name="ngayve">
+            </div>
+
+            <!-- Chọn số lượng hành khách -->
+            <div class="form-group">
+                <label for="passengers"></label>
+                <input type="checkbox" id="toggle-passenger-dropdown" class="toggle-dropdown">
+
+                <label for="toggle-passenger-dropdown" class="passenger-input-label" id="passenger-input">
+                    Chọn số lượng hành khách
+                </label>
+
+                <!-- Dropdown chọn số lượng hành khách -->
+                <div class="dropdown">
+                    <div class="dropdown-content">
+                        <label>
+                            Người lớn
+                            <input type="number" id="adults" name="adults"  min="1" max="9" value="1">
+                        </label>
+                        <label>
+                            Trẻ em
+                            <input type="number" id="children" name="children" min="0" max="9" value="0">
+                        </label>
+                        <label>
+                            Trẻ em dưới 2 tuổi
+                            <input type="number" id="infants" name="infants" min="0" max="9" value="0">
+                        </label>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Hiển thị tổng số hành khách -->
+            <div class="form-group">
+                <label for="total-passengers">Tổng số hành khách</label>
+                <input type="text" id="total-passengers" class="form-control" readonly />
+            </div>
+
+            <a href="#" class="promo-code">
+                <i class="icon">&#x1F381;</i> <!-- Gift icon -->
+                MÃ KHUYẾN MẠI
+            </a>
+            <button style="background-color: yellow">Tìm chuyến bay</button>
+
+        </div>
+    }
+
+    <script>
+        $(document).ready(function () {
+            $(".menu").hide();  // Ẩn menu mặc định
+
+            // Khi người dùng nhấp vào TextBox "Từ" hoặc "Đến"
+            $('#from, #to').click(function () {
+                $(this).siblings('.menu').toggle();  // Hiển thị menu
+            });
+
+            // Khi người dùng chọn điểm đến
+            $('.airport').click(function () {
+                var cityName = $(this).find('span:first').text();  // Lấy tên thành phố
+                var airportCode = $(this).find('.airport-code').text();  // Lấy mã sân bay
+                var fullText = cityName + ' ' + airportCode;  // Kết hợp tên thành phố và mã sân bay
+
+                var inputField = $(this).closest('.form-group').find('input[type="text"]');
+                inputField.val(fullText);  // Đặt giá trị vào trường input
+                $(this).closest('.menu').hide();  // Ẩn menu sau khi chọn
+            });
+
+            // Tự động tính tổng số hành khách
+            $('#adults, #children, #infants').on('input', function () {
+                var adults = parseInt($('#adults').val()) || 0;
+                var children = parseInt($('#children').val()) || 0;
+                var infants = parseInt($('#infants').val()) || 0;
+
+                var totalPassengers = adults + children + infants;
+                $('#total-passengers').val(totalPassengers);
+            });
+
+            // Quản lý dropdown hành khách
+            $('#toggle-passenger-dropdown').change(function () {
+                var dropdown = $(this).siblings('.dropdown');
+                dropdown.toggle();  // Hiển thị hoặc ẩn dropdown khi checkbox được nhấn
+            });
+        });
+
+
+    </script>
+    <script>
+        function setActive(button) {
+            // Xóa lớp 'active' khỏi tất cả các nút
+            document.querySelectorAll('.button-group button').forEach(btn => btn.classList.remove('active'));
+            // Thêm lớp 'active' cho nút được nhấp vào
+            button.classList.add('active');
+        }
+        function setTripType(type) {
+            document.getElementById('tripType').value = type;
+        }
+
+        function toggleReturnDate(isRoundTrip) {
+            // Hiện hoặc ẩn trường "Ngày về" dựa trên trạng thái của nút "Khứ hồi" hoặc "Một chiều"
+            var returnDateContainer = document.getElementById('returnDateContainer');
+            const tripTypeInput = document.getElementById('tripType');
+            if (isRoundTrip) {
+                returnDateContainer.style.display = 'block';
+                tripTypeInput.value = 'KhuHoi';
+            } else {
+                returnDateContainer.style.display = 'none';
+                tripTypeInput.value = 'MotChieu';
+            }
+        }
+        
+        // Thiết lập trạng thái ban đầu cho trường "Ngày về" là hiện (dành cho "Khứ hồi")
+        document.addEventListener('DOMContentLoaded', function () {
+            toggleReturnDate(true); // Mặc định là "Khứ hồi" nên trường "Ngày về" sẽ hiển thị
+        });
+    </script>
+
+</body>
+</html>

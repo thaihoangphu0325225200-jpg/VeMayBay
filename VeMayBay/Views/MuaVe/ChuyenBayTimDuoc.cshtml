@@ -1,0 +1,264 @@
+﻿@using VeMayBay.Models;
+
+@{
+    ViewBag.Title = "Search";
+    Layout = "~/Views/Shared/Layout_MayBay.cshtml";
+    var chuyendi = ViewData["ChuyenDi"] as List<CHUYENBAY>;
+    var chuyenve = ViewData["ChuyenVe"] as List<CHUYENBAY>;
+    var giaHangVeList = ViewData["GiaHangVeList"] as List<GIAHANGVE>;
+}
+
+<style>
+    /* CSS để tạo kiểu cho bảng */
+    table {
+        margin: 20px auto;
+        border-collapse: collapse;
+        width: 80%;
+    }
+
+    table, th, td {
+        border: 1px solid #ddd;
+    }
+
+    th, td {
+        padding: 12px 15px;
+        text-align: center;
+    }
+
+    th {
+        background-color: #f2f2f2;
+    }
+
+    /* CSS để căn giữa nút */
+    .form-container {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        margin-top: 20px; /* Để có khoảng cách giữa nút và các phần tử trên */
+    }
+
+    /* Thêm màu sắc và kiểu cho nút */
+    button[type="submit"] {
+        background-color: #4CAF50;
+        color: white;
+        padding: 10px 20px;
+        border: none;
+        cursor: pointer;
+        border-radius: 5px;
+        font-size: 16px;
+    }
+
+        button[type="submit"]:hover {
+            background-color: #45a049;
+        }
+
+    /* Ẩn bảng hạng vé khi không chọn chuyến bay */
+    #ticketClassOptions {
+        display: none;
+    }
+
+    /* Cải thiện thẩm mỹ cho radio button */
+    input[type="radio"] {
+        margin-right: 10px;
+    }
+
+    /* Đảm bảo có không gian giữa các phần tử */
+    h2, h3 {
+        text-align: center;
+        margin-bottom: 20px;
+    }
+
+    table td, table th {
+        vertical-align: middle;
+    }
+
+</style>
+
+@using(Html.BeginForm("XacNhan", "MuaVe", FormMethod.Get))
+{
+    @*<h2>@ViewData["TongSoHanhKhach"]</h2>*@
+    if (ViewData["loaive"] == "MotChieu")
+    {
+    <table style="margin: 0 auto" border="1" cellpadding="20px">
+    <tr>
+        <th>Tên chuyến bay</th>
+        <th>Ngày bay</th>
+        <th>Giờ khởi hành</th>
+        <th>Giờ hạ cánh</th>
+        <th>Thời lượng </th>
+        <th>Chọn</th>
+    </tr>
+    @foreach (var item in chuyendi)
+    {
+    <tr>
+        <td>@item.TENCB</td>
+        <td>@ViewBag.NgayDi</td>
+        <td>@item.GIO_KHOIHANH</td>
+        <td>@item.GIO_HACANH</td>
+        <td>@item.THOILUONGBAY</td>
+        <td>
+            <input type="radio" name="chuyenBayIds" value="@item.MACB"
+                   onclick="showTicketClassOptions('@item.MACB')" />
+        </td>
+    </tr>
+    <!-- Bảng chọn hạng vé liên kết với chuyến bay -->
+    <tr id="ticketClassOptions_@item.MACB" style="display:none;">
+        <td colspan="6">
+            <h3>Chọn hạng vé</h3>
+            <table style="margin: 0 auto" border="1" cellpadding="20px">
+                <tr>
+                    <th>Hạng vé</th>
+                    <th>Giá</th>
+                    <th>Số lượng</th>
+                </tr>
+                @foreach (var giaHangVe in giaHangVeList.Where(g => g.MACB == item.MACB))
+                {
+                    <tr>
+                        <td>
+                            @if(giaHangVe.SOLUONG_GHE <= 0)
+                            {
+                                <input type="radio" name="HangIds" value="@giaHangVe.MAHANG" disabled/>
+                            @giaHangVe.HANGVE.TENHANG
+                            }
+                            else
+                            {
+                                <input type="radio" name="HangIds" value="@giaHangVe.MAHANG" />
+                            @giaHangVe.HANGVE.TENHANG
+                            }
+                            
+                        </td>
+                        <td>@giaHangVe.GIAVE</td>
+                        <td>@giaHangVe.SOLUONG_GHE</td>
+                    </tr>
+                }
+                            </table>
+                        </td>
+                    </tr>
+    }
+
+       
+</table>
+     <div class="form-container">
+        <button type="submit">Xác nhận</button>
+    </div>
+    
+       
+    
+  
+
+}
+else
+    {
+        <h2>Chuyến bay đi</h2>
+        <table style="margin: 0 auto" border="1" cellpadding="20px">
+        <tr>
+    <th>Tên chuyến bay</th>
+    <th>Ngày bay</th>
+    <th>Giờ khởi hành</th>
+    <th>Giờ hạ cánh</th>
+    <th>Thời lượng </th>
+    <th>Chọn</th>
+</tr>
+@foreach (var item in chuyendi)
+{
+    <tr>
+        <td>@item.TENCB</td>
+        <td>@ViewBag.NgayDi</td>
+        <td>@item.GIO_KHOIHANH</td>
+        <td >@item.GIO_HACANH</td>
+        <td>@item.THOILUONGBAY</td>
+        <td>
+            <input type="radio" name="chuyenBayIds" value="@item.MACB"
+                   onclick="showTicketClassOptions('@item.MACB')" />
+            <input type="hidden" name="gioHaCanh" value="@item.GIO_HACANH" />
+        </td>
+    </tr>
+    <!-- Bảng chọn hạng vé liên kết với chuyến bay -->
+    <tr id="ticketClassOptions_@item.MACB" style="display:none;">
+        <td colspan="6">
+            <h3>Chọn hạng vé</h3>
+            <table style="margin: 0 auto" border="1" cellpadding="20px">
+                <tr>
+                    <th>Hạng vé</th>
+                    <th>Giá</th>
+                    <th>Số lượng</th>
+                </tr>
+                @foreach (var giaHangVe in giaHangVeList.Where(g => g.MACB == item.MACB))
+                {
+                    <tr>
+                        <td>
+                            <input type="radio" name="HangIds" value="@giaHangVe.MAHANG" />
+                            @giaHangVe.HANGVE.TENHANG
+                        </td>
+                        <td>@giaHangVe.GIAVE</td>
+                        <td>@giaHangVe.SOLUONG_GHE</td>
+                    </tr>
+                }
+            </table>
+        </td>
+    </tr>
+}
+    </table>
+        <h2>@ViewBag.Message</h2>
+    <br />
+    
+    <h2>@ViewBag.Message</h2>
+    if (@ViewBag.Message == null)
+    {
+        <button type="submit">Xác nhận</button>
+    }
+}
+
+    @*<h2>Chuyến bay về</h2>
+    <table style="margin: 0 auto" border="1" cellpadding="20px">
+        <tr>
+            <th>Tên chuyến bay</th>
+            <th>Ngày bay</th>
+            <th>Giờ khởi hành</th>
+            <th>Giờ hạ cánh</th>
+            <th>Thời lượng </th>
+
+        </tr>
+        @foreach (var item in chuyenve)
+        {
+            <tr>
+                <td>@item.TENCB</td>
+                <td>@ViewBag.NgayDi</td>
+                <td>@item.GIO_KHOIHANH</td>
+                <td>@item.GIO_HACANH</td>
+                <td>@item.THOILUONGBAY</td>
+
+
+
+            </tr>
+        }
+    </table>*@
+        <h2>@ViewBag.Message</h2>
+    }
+
+
+
+
+<script type="text/javascript">
+    function showTicketClassOptions() {
+        var ticketClassDiv = document.getElementById('ticketClassOptions');
+        ticketClassDiv.style.display = 'block'; // Hiển thị bảng chọn hạng vé
+    }
+</script>
+
+<script type="text/javascript">
+    function showTicketClassOptions(macb) {
+        // Ẩn tất cả các bảng chọn hạng vé
+        var allTicketClassOptions = document.querySelectorAll("[id^='ticketClassOptions_']");
+        allTicketClassOptions.forEach(function (div) {
+            div.style.display = 'none';
+        });
+
+        // Hiển thị bảng chọn hạng vé của chuyến bay được chọn
+        var selectedDiv = document.getElementById('ticketClassOptions_' + macb);
+        if (selectedDiv) {
+            selectedDiv.style.display = 'table-row'; // Hiển thị hàng chứa bảng chọn hạng vé
+        }
+    }
+</script>
+

@@ -1,0 +1,75 @@
+﻿@using VeMayBay.Models;
+@model List<TAIKHOAN>
+
+@{
+    ViewBag.Title = "LoadTaiKhoan";
+    Layout = "~/Views/Shared/Layout_Admin.cshtml";
+}
+
+<h2>Danh Sách Tài Khoản</h2>
+
+<style>
+    .table-hover tbody tr:hover {
+        background-color: #e3f2fd;
+    }
+
+    .text-primary {
+        color: #17a2b8 !important;
+    }
+
+    .btn-warning {
+        color: #fff;
+        background-color: #ffc107;
+        border-color: #ffc107;
+    }
+
+    .btn-danger {
+        color: #fff;
+        background-color: #dc3545;
+        border-color: #dc3545;
+    }
+
+    .bg-info {
+        background-color: #17a2b8 !important;
+    }
+
+</style>
+
+<div class="container mt-4">
+    <h2 class="text-center text-primary"></h2>
+    <div class="table-responsive mt-3">
+        <table class="table table-bordered table-hover table-striped" border="1" cellpadding="10px" cellspacing="0">
+            <thead class="bg-info text-white">
+                <tr>
+                    <th>Mã tài khoản</th>
+                    <th>Tên đăng nhập</th>
+                    <th>Mật khẩu</th>
+                    <th>Thao tác</th>
+                </tr>
+            </thead>
+            <tbody>
+                @if (Model != null && Model.Count > 0)
+                {
+                    foreach (var tk in Model)
+                    {
+                        <tr>
+                            <td>@tk.MATK</td>
+                            <td>@tk.TENDN</td>
+                            <td>@tk.MATKHAU</td>
+                            <td>
+                                <a href="@Url.Action("EditTaiKhoan", "Admin", new { id = tk.MATK })" class="btn btn-sm btn-warning">Sửa</a>
+                                <a href="@Url.Action("DeleteTaiKhoan", "Admin", new { id = tk.MATK })" class="btn btn-sm btn-danger" onclick="return confirm('Bạn có chắc chắn muốn xóa?')">Xóa</a>
+                            </td>
+                        </tr>
+                    }
+                }
+                else
+                {
+                    <tr>
+                        <td colspan="4" class="text-center">Không có tài khoản nào.</td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>

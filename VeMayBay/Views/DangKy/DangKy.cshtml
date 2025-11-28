@@ -1,0 +1,88 @@
+﻿@{
+    ViewBag.Title = "DangKy";
+    Layout = "~/Views/Shared/Layout_MayBay.cshtml";
+}
+
+
+@using VeMayBay.Models;
+@model TAIKHOAN
+
+<div class="container mt-5">
+    <h2 class="text-center mb-4">Đăng Ký Tài Khoản</h2>
+    @using (Html.BeginForm("DangKy", "DangKy", FormMethod.Post))
+    {
+        <div class="row">
+            <!-- Họ và Tên -->
+            <div class="col-md-6 mb-3">
+                <label for="TenKH" class="form-label">Họ và tên:</label>
+                @Html.TextBoxFor(m => m.TENDN, new { @class = "form-control", placeholder = "Nhập họ và tên" })
+                @Html.ValidationMessageFor(m => m.TENDN, "", new { @class = "text-danger" })
+            </div>
+
+            <!-- Giới Tính -->
+            <div class="col-md-6 mb-3">
+                <label class="form-label">Giới tính:</label>
+                <div>
+                    <div class="form-check form-check-inline">
+                        @Html.RadioButtonFor(m => m.GIOITINH, "Nam", new { @class = "form-check-input", id = "Nam" })
+                        <label class="form-check-label" for="Nam">Nam</label>
+                    </div>
+                    <div class="form-check form-check-inline">
+                        @Html.RadioButtonFor(m => m.GIOITINH, "Nữ", new { @class = "form-check-input", id = "Nu" })
+                        <label class="form-check-label" for="Nu">Nữ</label>
+                    </div>
+                </div>
+                @Html.ValidationMessageFor(m => m.GIOITINH, "", new { @class = "text-danger" })
+            </div>
+        </div>
+
+        <div class="row">
+            <!-- Số điện thoại -->
+            <div class="col-md-6 mb-3">
+                <label for="SoDienThoai" class="form-label">Số điện thoại:</label>
+                @Html.TextBoxFor(m => m.SDT, new { @class = "form-control", placeholder = "Nhập số điện thoại" })
+                @Html.ValidationMessageFor(m => m.SDT, "", new { @class = "text-danger" })
+            </div>
+
+            <!-- Email -->
+            <div class="col-md-6 mb-3">
+                <label for="Email" class="form-label">Email:</label>
+                @Html.TextBoxFor(m => m.EMAIL, new { @class = "form-control", placeholder = "Nhập email" })
+                @Html.ValidationMessageFor(m => m.EMAIL, "", new { @class = "text-danger" })
+            </div>
+        </div>
+
+        <div class="row">
+            <!-- Mật khẩu -->
+            <div class="col-md-6 mb-3">
+                <label for="MatKhau" class="form-label">Mật khẩu:</label>
+                @Html.PasswordFor(m => m.MATKHAU, new { @class = "form-control", placeholder = "Nhập mật khẩu" })
+                @Html.ValidationMessageFor(m => m.MATKHAU, "", new { @class = "text-danger" })
+            </div>
+
+            <!-- Xác nhận mật khẩu -->
+            <div class="col-md-6 mb-3">
+                <label for="MatKhauXacNhan" class="form-label">Xác nhận mật khẩu:</label>
+                @Html.PasswordFor(m => m.XacThucMatKhau, new { @class = "form-control", placeholder = "Nhập lại mật khẩu" })
+                @Html.ValidationMessageFor(m => m.XacThucMatKhau, "", new { @class = "text-danger" })
+            </div>
+        </div>
+
+        <!-- Nút Đăng ký -->
+        <div class="text-center mt-4">
+            <button type="submit" class="btn btn-primary btn-lg px-5">Đăng ký</button>
+        </div>
+    }
+
+    @if (TempData["Error"] != null)
+    {
+        <div class="alert alert-danger">@TempData["Error"]</div>
+    }
+    <!-- Hiển thị thông báo -->
+    @if (ViewBag.Message != null)
+    {
+        <div class="alert alert-info mt-3 text-center">
+            @ViewBag.Message
+        </div>
+    }
+</div>

@@ -1,0 +1,45 @@
+﻿@{
+    ViewBag.Title = "XemChiTiet";
+    Layout = "~/Views/Shared/Layout_MayBay.cshtml";
+}
+
+
+@using VeMayBay.Models;
+@model List<CHITIET_VE>
+
+
+@foreach (var item in Model)
+{
+    <h2>Chi Tiết Vé: @item.MAVE</h2>
+    <table class="table table-bordered">
+
+        <tr>
+            <th>Mã Chuyến Bay</th>
+            <td>@item.MACB</td>
+        </tr>
+        <tr>
+            <th>Mã Khách Hàng</th>
+            <td>@item.MAKH</td>
+        </tr>
+        <tr>
+            <th>Mã Hạng Vé</th>
+            <td>@item.MAHANG</td>
+        </tr>
+        <tr>
+            <th>Hành Lý</th>
+            <td>@item.HANHLY kg</td>
+        </tr>
+        <tr>
+            <th>Giá Vé</th>
+            <td>@item.GIAVE</td>
+        </tr>
+        <tr>
+            <th>Tổng Tiền</th>
+            <td>@item.TONGTIEN</td>
+        </tr>
+    </table>
+}
+
+<!-- Nút quay lại danh sách -->
+<a href="@Url.Action("QuanLyVe", "NguoiDung")" class="btn btn-primary">Quay Lại</a>
+</div>

@@ -1,0 +1,143 @@
+﻿<?xml version="1.0" encoding="utf-8"?><Database Name="QL_VEMAYBAYFINAL" Class="QL_VEMAYBAYDataContext" xmlns="http://schemas.microsoft.com/linqtosql/dbml/2007">
+  <Table Name="dbo.CHITIET_VE" Member="CHITIET_VEs">
+    <Type Name="CHITIET_VE">
+      <Column Name="MAVE" Type="System.String" DbType="Char(50) NOT NULL" IsPrimaryKey="true" CanBeNull="false" />
+      <Column Name="MADON" Type="System.String" DbType="Char(50) NOT NULL" CanBeNull="false" />
+      <Column Name="MACB" Type="System.String" DbType="Char(10)" CanBeNull="true" />
+      <Column Name="MAKH" Type="System.String" DbType="Char(50)" CanBeNull="true" />
+      <Column Name="MAHANG" Type="System.String" DbType="Char(10)" CanBeNull="true" />
+      <Column Name="HANHLY" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="GIAVE" Type="System.Double" DbType="Float" CanBeNull="true" />
+      <Column Name="TONGTIEN" Type="System.Double" DbType="Float" CanBeNull="true" />
+      <Association Name="CHUYENBAY_CHITIET_VE" Member="CHUYENBAY" ThisKey="MACB" OtherKey="MACB" Type="CHUYENBAY" IsForeignKey="true" />
+      <Association Name="DONDATVE_CHITIET_VE" Member="DONDATVE" ThisKey="MADON" OtherKey="MADON" Type="DONDATVE" IsForeignKey="true" />
+      <Association Name="HANGVE_CHITIET_VE" Member="HANGVE" ThisKey="MAHANG" OtherKey="MAHANG" Type="HANGVE" IsForeignKey="true" />
+      <Association Name="KHACHHANG_CHITIET_VE" Member="KHACHHANG" ThisKey="MAKH" OtherKey="MAKH" Type="KHACHHANG" IsForeignKey="true" />
+    </Type>
+  </Table>
+  <Table Name="dbo.CHUYENBAY" Member="CHUYENBAYs">
+    <Type Name="CHUYENBAY">
+      <Column Name="MACB" Type="System.String" DbType="Char(10) NOT NULL" IsPrimaryKey="true" CanBeNull="false" />
+      <Column Name="MAMAYBAY" Type="System.String" DbType="Char(10)" CanBeNull="true" />
+      <Column Name="TENCB" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="ID_SB_DI" Type="System.String" DbType="Char(10)" CanBeNull="true" />
+      <Column Name="ID_SB_DEN" Type="System.String" DbType="Char(10)" CanBeNull="true" />
+      <Column Name="GIO_KHOIHANH" Type="System.TimeSpan" DbType="Time" CanBeNull="true" />
+      <Column Name="GIO_HACANH" Type="System.TimeSpan" DbType="Time" CanBeNull="true" />
+      <Column Name="THOILUONGBAY" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="NGAYBAY" Type="System.DateTime" DbType="Date" CanBeNull="true" />
+      <Column Name="GIA_COBAN" Type="System.Double" DbType="Float" CanBeNull="true" />
+      <Column Name="ANHBIA" Type="System.String" DbType="VarChar(30)" CanBeNull="true" />
+      <Association Name="CHUYENBAY_CHITIET_VE" Member="CHITIET_VEs" ThisKey="MACB" OtherKey="MACB" Type="CHITIET_VE" />
+      <Association Name="CHUYENBAY_GIAHANGVE" Member="GIAHANGVEs" ThisKey="MACB" OtherKey="MACB" Type="GIAHANGVE" />
+      <Association Name="SANBAY_CHUYENBAY" Member="SANBAY" ThisKey="ID_SB_DEN" OtherKey="ID_SB" Type="SANBAY" IsForeignKey="true" />
+      <Association Name="SANBAY_CHUYENBAY1" Member="SANBAY1" ThisKey="ID_SB_DI" OtherKey="ID_SB" Type="SANBAY" IsForeignKey="true" />
+    </Type>
+  </Table>
+  <Table Name="dbo.DONDATVE" Member="DONDATVEs">
+    <Type Name="DONDATVE">
+      <Column Name="MADON" Type="System.String" DbType="Char(50) NOT NULL" IsPrimaryKey="true" CanBeNull="false" />
+      <Column Name="THOIGIANDAT" Type="System.DateTime" DbType="DateTime" CanBeNull="true" />
+      <Column Name="THANHTIEN" Type="System.Double" DbType="Float" CanBeNull="true" />
+      <Column Name="TINHTRANG" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="MATK" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Association Name="DONDATVE_CHITIET_VE" Member="CHITIET_VEs" ThisKey="MADON" OtherKey="MADON" Type="CHITIET_VE" />
+      <Association Name="TAIKHOAN_DONDATVE" Member="TAIKHOAN" ThisKey="MATK" OtherKey="MATK" Type="TAIKHOAN" IsForeignKey="true" />
+    </Type>
+  </Table>
+  <Table Name="dbo.GIAHANGVE" Member="GIAHANGVEs">
+    <Type Name="GIAHANGVE">
+      <Column Name="MACB" Type="System.String" DbType="Char(10) NOT NULL" IsPrimaryKey="true" CanBeNull="false" />
+      <Column Name="MAHANG" Type="System.String" DbType="Char(10) NOT NULL" IsPrimaryKey="true" CanBeNull="false" />
+      <Column Name="GIAVE" Type="System.Double" DbType="Float" CanBeNull="true" />
+      <Column Name="SOLUONG_GHE" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Association Name="CHUYENBAY_GIAHANGVE" Member="CHUYENBAY" ThisKey="MACB" OtherKey="MACB" Type="CHUYENBAY" IsForeignKey="true" />
+      <Association Name="HANGVE_GIAHANGVE" Member="HANGVE" ThisKey="MAHANG" OtherKey="MAHANG" Type="HANGVE" IsForeignKey="true" />
+    </Type>
+  </Table>
+  <Table Name="dbo.HANGVE" Member="HANGVEs">
+    <Type Name="HANGVE">
+      <Column Name="MAHANG" Type="System.String" DbType="Char(10) NOT NULL" IsPrimaryKey="true" CanBeNull="false" />
+      <Column Name="TENHANG" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="HESO" Type="System.Double" DbType="Float" CanBeNull="true" />
+      <Column Name="MALOAI_HANG" Type="System.String" DbType="Char(10)" CanBeNull="true" />
+      <Column Name="MOTA" Type="System.String" DbType="NVarChar(100)" CanBeNull="true" />
+      <Association Name="HANGVE_CHITIET_VE" Member="CHITIET_VEs" ThisKey="MAHANG" OtherKey="MAHANG" Type="CHITIET_VE" />
+      <Association Name="HANGVE_GIAHANGVE" Member="GIAHANGVEs" ThisKey="MAHANG" OtherKey="MAHANG" Type="GIAHANGVE" />
+      <Association Name="LOAIHANGVE_HANGVE" Member="LOAIHANGVE" ThisKey="MALOAI_HANG" OtherKey="MALOAI_HANG" Type="LOAIHANGVE" IsForeignKey="true" />
+    </Type>
+  </Table>
+  <Table Name="dbo.KHACHHANG" Member="KHACHHANGs">
+    <Type Name="KHACHHANG">
+      <Column Name="MAKH" Type="System.String" DbType="Char(50) NOT NULL" IsPrimaryKey="true" CanBeNull="false" />
+      <Column Name="TENKH" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="CCCD" Type="System.String" DbType="Char(13)" CanBeNull="true" />
+      <Column Name="SDT" Type="System.String" DbType="Char(12)" CanBeNull="true" />
+      <Column Name="LOAIKH" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="MATK" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Association Name="KHACHHANG_CHITIET_VE" Member="CHITIET_VEs" ThisKey="MAKH" OtherKey="MAKH" Type="CHITIET_VE" />
+      <Association Name="TAIKHOAN_KHACHHANG" Member="TAIKHOAN" ThisKey="MATK" OtherKey="MATK" Type="TAIKHOAN" IsForeignKey="true" />
+    </Type>
+  </Table>
+  <Table Name="dbo.KHUVUC" Member="KHUVUCs">
+    <Type Name="KHUVUC">
+      <Column Name="MAKV" Type="System.String" DbType="Char(10) NOT NULL" IsPrimaryKey="true" CanBeNull="false" />
+      <Column Name="TENKV" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Association Name="KHUVUC_QUOCGIA" Member="QUOCGIAs" ThisKey="MAKV" OtherKey="MAKV" Type="QUOCGIA" />
+    </Type>
+  </Table>
+  <Table Name="dbo.LOAIHANGVE" Member="LOAIHANGVEs">
+    <Type Name="LOAIHANGVE">
+      <Column Name="MALOAI_HANG" Type="System.String" DbType="Char(10) NOT NULL" IsPrimaryKey="true" CanBeNull="false" />
+      <Column Name="TENLOAI_HANG" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Association Name="LOAIHANGVE_HANGVE" Member="HANGVEs" ThisKey="MALOAI_HANG" OtherKey="MALOAI_HANG" Type="HANGVE" />
+    </Type>
+  </Table>
+  <Table Name="dbo.LOAIVE" Member="LOAIVEs">
+    <Type Name="LOAIVE">
+      <Column Name="MALOAI_VE" Type="System.String" DbType="Char(10) NOT NULL" IsPrimaryKey="true" CanBeNull="false" />
+      <Column Name="TENLOAI_VE" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+    </Type>
+  </Table>
+  <Table Name="dbo.QUOCGIA" Member="QUOCGIAs">
+    <Type Name="QUOCGIA">
+      <Column Name="MAQG" Type="System.String" DbType="Char(10) NOT NULL" IsPrimaryKey="true" CanBeNull="false" />
+      <Column Name="TENQG" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="MAKV" Type="System.String" DbType="Char(10) NOT NULL" CanBeNull="false" />
+      <Association Name="QUOCGIA_THANHPHO" Member="THANHPHOs" ThisKey="MAQG" OtherKey="MAQG" Type="THANHPHO" />
+      <Association Name="KHUVUC_QUOCGIA" Member="KHUVUC" ThisKey="MAKV" OtherKey="MAKV" Type="KHUVUC" IsForeignKey="true" />
+    </Type>
+  </Table>
+  <Table Name="dbo.SANBAY" Member="SANBAYs">
+    <Type Name="SANBAY">
+      <Column Name="ID_SB" Type="System.String" DbType="Char(10) NOT NULL" IsPrimaryKey="true" CanBeNull="false" />
+      <Column Name="MASB" Type="System.String" DbType="Char(10) NOT NULL" CanBeNull="false" />
+      <Column Name="TENSB" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="MATP" Type="System.String" DbType="Char(10)" CanBeNull="true" />
+      <Association Name="SANBAY_CHUYENBAY" Member="CHUYENBAYs" ThisKey="ID_SB" OtherKey="ID_SB_DEN" Type="CHUYENBAY" />
+      <Association Name="SANBAY_CHUYENBAY1" Member="CHUYENBAYs1" ThisKey="ID_SB" OtherKey="ID_SB_DI" Type="CHUYENBAY" />
+      <Association Name="THANHPHO_SANBAY" Member="THANHPHO" ThisKey="MATP" OtherKey="MATP" Type="THANHPHO" IsForeignKey="true" />
+    </Type>
+  </Table>
+  <Table Name="dbo.TAIKHOAN" Member="TAIKHOANs">
+    <Type Name="TAIKHOAN">
+      <Column Name="TENDN" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="MATKHAU" Type="System.String" DbType="Char(10)" CanBeNull="true" />
+      <Column Name="GIOITINH" Type="System.String" DbType="NVarChar(10)" CanBeNull="true" />
+      <Column Name="SDT" Type="System.String" DbType="Char(13)" CanBeNull="true" />
+      <Column Name="EMAIL" Type="System.String" DbType="Char(50)" CanBeNull="true" />
+      <Column Name="MATK" Type="System.Int32" DbType="Int NOT NULL IDENTITY" IsPrimaryKey="true" IsDbGenerated="true" CanBeNull="false" />
+      <Association Name="TAIKHOAN_DONDATVE" Member="DONDATVEs" ThisKey="MATK" OtherKey="MATK" Type="DONDATVE" />
+      <Association Name="TAIKHOAN_KHACHHANG" Member="KHACHHANGs" ThisKey="MATK" OtherKey="MATK" Type="KHACHHANG" />
+    </Type>
+  </Table>
+  <Table Name="dbo.THANHPHO" Member="THANHPHOs">
+    <Type Name="THANHPHO">
+      <Column Name="MATP" Type="System.String" DbType="Char(10) NOT NULL" IsPrimaryKey="true" CanBeNull="false" />
+      <Column Name="TENTP" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="MAQG" Type="System.String" DbType="Char(10)" CanBeNull="true" />
+      <Association Name="THANHPHO_SANBAY" Member="SANBAYs" ThisKey="MATP" OtherKey="MATP" Type="SANBAY" />
+      <Association Name="QUOCGIA_THANHPHO" Member="QUOCGIA" ThisKey="MAQG" OtherKey="MAQG" Type="QUOCGIA" IsForeignKey="true" />
+    </Type>
+  </Table>
+</Database>

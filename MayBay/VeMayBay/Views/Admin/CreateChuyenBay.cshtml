@@ -1,0 +1,119 @@
+﻿@model CHUYENBAY
+
+@{
+    ViewBag.Title = "CreateChuyenBay";
+    Layout = "~/Views/Shared/Layout_Admin.cshtml";
+}
+
+
+@using VeMayBay.Models;
+
+<style>
+    /* Overall form styling */
+    form {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        width: 600px; /* Adjust width as needed */
+        margin: 0 auto;
+        padding: 20px;
+        border: 1px solid #ddd;
+        border-radius: 5px;
+    }
+
+    /* Label styling */
+    label {
+        display: block;
+        width: 120px; /* Adjust label width as needed */
+        margin-bottom: 5px;
+        font-weight: bold;
+    }
+
+    /* Input styling */
+    input[type="text"],
+    input[type="file"] {
+        width: 100%;
+        padding: 10px;
+        border: 1px solid #ccc;
+        border-radius: 3px;
+    }
+
+    /* Select list styling */
+    select {
+        width: 100%;
+        padding: 10px;
+        border: 1px solid #ccc;
+        border-radius: 3px;
+    }
+
+    /* Submit button styling */
+    button[type="submit"] {
+        background-color: #4CAF50; /* Green */
+</style>
+
+<h2 style="color: blue" align="center">Thêm Chuyến Bay</h2>
+
+@using (Html.BeginForm("Create", "Admin", FormMethod.Post, new { enctype = "multipart/form-data" }))
+{
+    @*Html.AntiForgeryToken()*@
+
+
+    <div>
+        <label for="MACB">Mã chuyến bay</label>
+        @Html.TextBoxFor(m => m.MACB)
+    </div>
+
+    <div>
+        <label for="MAMAYBAY">Mã Máy Bay</label>
+        @Html.TextBoxFor(m => m.MAMAYBAY)
+    </div>
+
+    <div>
+        <label for="TENCB">Tên Chuyến Bay</label>
+        @Html.TextBoxFor(m => m.TENCB)
+    </div>
+
+    <div>
+        <label for="ID_SB_DI">Sân Bay Đi</label>
+        @Html.DropDownListFor(m => m.ID_SB_DI, (SelectList)ViewBag.SanBayDiList, "Chọn Sân Bay Đi")
+    </div>
+
+    <div>
+        <label for="ID_SB_DEN">Sân Bay Đến</label>
+        @Html.DropDownListFor(m => m.ID_SB_DEN, (SelectList)ViewBag.SanBayDenList, "Chọn Sân Bay Đến")
+    </div>
+
+    <div>
+        <label for="GIO_KHOIHANH">Giờ Khởi Hành</label>
+        @Html.TextBoxFor(m => m.GIO_KHOIHANH)
+    </div>
+
+    <div>
+        <label for="GIO_HACANH">Giờ Hạ Cánh</label>
+        @Html.TextBoxFor(m => m.GIO_HACANH)
+    </div>
+
+    <div>
+        <label for="THOILUONGBAY">Thời Lượng Bay</label>
+        @Html.TextBoxFor(m => m.THOILUONGBAY)
+    </div>
+
+    <div>
+        <label for="NGAYBAY">Ngày Bay</label>
+        @Html.TextBoxFor(m => m.NGAYBAY)
+    </div>
+
+    <div>
+        <label for="GIA_COBAN">Giá Cơ Bản</label>
+        @Html.TextBoxFor(m => m.GIA_COBAN)
+    </div>
+
+    <div>
+        @Html.LabelFor(m => m.ANHBIA, "Ảnh Bìa", htmlAttributes: new { @class = "control-label col-md-2" })
+        <input type="file" name="AnhBia" />
+    </div>
+
+
+
+    <button type="submit">Thêm</button>
+}

@@ -1,0 +1,253 @@
+﻿@{
+    ViewBag.Title = "XacNhanVeKhuHoi";
+    Layout = "~/Views/Shared/Layout_MayBay.cshtml";
+}
+
+<h2>XacNhanVeKhuHoi</h2>
+@using VeMayBay.Models;
+@model DatVe
+@{
+    var datVeDi = (DatVe)TempData["DatVeDi"];
+    var datVeVe = (DatVe)TempData["DatVeVe"];
+    var chuyendatdi = ViewData["ChuyenDatDi"] as CHUYENBAY;
+    var chuyendatve = ViewData["ChuyenDatVe"] as CHUYENBAY;
+}
+<h2>@chuyendatdi.MACB</h2>
+<h2>@chuyendatdi.TENCB</h2>
+<h2>@chuyendatve.MACB</h2>
+<h2>@chuyendatve.TENCB</h2>
+<h2>Thông tin vé đã chọn</h2>
+<p><strong>Vé đi:</strong> Chuyến bay: @datVeDi.MaCB, Tên Chuyến bay: @datVeDi.TenCB, Hạng vé: @datVeDi.MaHang</p>
+@if (datVeVe != null)
+{
+    <p><strong>Vé về:</strong> Chuyến bay: @datVeVe.MaCB, Tên chuyến bay: @datVeVe.TenCB, Hạng vé: @datVeVe.MaHang</p>
+}
+else
+{
+    <p><strong>Chưa chọn chuyến bay về</strong></p>
+}
+<a href="/MuaVe/DienThongTinHanhKhach">Xác nhận</a>
+
+<style>
+    body {
+        font-family: 'Arial', sans-serif;
+        background-color: #f4f6f9;
+        color: #333;
+        margin: 0;
+        padding: 0;
+    }
+
+    .container {
+        max-width: 900px;
+        margin: 40px auto;
+        padding: 30px;
+        background-color: #fff;
+        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+        border-radius: 10px;
+        font-size: 1em;
+    }
+
+    .title {
+        text-align: center;
+        font-size: 2em;
+        color: #007bff;
+        margin-bottom: 25px;
+        font-weight: bold;
+    }
+
+    .section-title {
+        font-size: 1.5em;
+        color: #333;
+        margin-top: 25px;
+        padding-bottom: 10px;
+        border-bottom: 2px solid #007bff;
+    }
+
+    .fieldset {
+        margin-bottom: 25px;
+        padding: 20px;
+        border-radius: 8px;
+        border: 1px solid #ddd;
+        background-color: #f9f9f9;
+    }
+
+    legend {
+        font-size: 1.2em;
+        color: #007bff;
+        font-weight: bold;
+        padding: 0 10px;
+    }
+
+    .form-group {
+        margin-bottom: 20px;
+    }
+
+    label {
+        font-weight: bold;
+        color: #555;
+        margin-bottom: 10px;
+        display: block;
+    }
+
+    .form-control {
+        width: 100%;
+        padding: 10px;
+        font-size: 1em;
+        border-radius: 5px;
+        border: 1px solid #ddd;
+        box-sizing: border-box;
+        background-color: #fff;
+    }
+
+        .form-control:focus {
+            border-color: #007bff;
+            outline: none;
+            box-shadow: 0 0 5px rgba(0, 123, 255, 0.5);
+        }
+
+    select.form-control {
+        padding: 10px;
+    }
+
+    .btn-submit {
+        width: 100%;
+        padding: 12px;
+        font-size: 1.2em;
+        color: #fff;
+        background-color: #007bff;
+        border: none;
+        border-radius: 5px;
+        cursor: pointer;
+        transition: background-color 0.3s ease;
+    }
+
+        .btn-submit:hover {
+            background-color: #0056b3;
+        }
+
+    .form-group input,
+    .form-group select {
+        font-size: 1em;
+    }
+</style>
+
+<form action="/MuaVe/XuLyThongTinHanhKhach" method="post">
+    <div class="container">
+        <h3 class="title">Thông Tin Hành Khách</h3>
+        <div class="section-title">Thông tin người lớn</div>
+        @for (int i = 0; i < (int)Session["adults"]; i++)
+        {
+            <fieldset class="fieldset">
+                <legend>Hành khách người lớn @i</legend>
+                <div class="form-group">
+                    <label>Danh xưng:</label>
+                    <select name="HanhKhachNguoiLon[@i].DanhXung" class="form-control">
+                        <option value="Ông">Ông</option>
+                        <option value="Bà">Bà</option>
+                        <option value="Cô/Chị">Cô/Chị</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Tên đệm:</label>
+                    <input type="text" name="HanhKhachNguoiLon[@i].TenDem" class="form-control" placeholder="Nhập tên đệm" required />
+                </div>
+                <div class="form-group">
+                    <label>Tên:</label>
+                    <input type="text" name="HanhKhachNguoiLon[@i].Ten" class="form-control" placeholder="Nhập tên" required />
+                </div>
+                <div class="form-group">
+                    <label>Ngày sinh:</label>
+                    <input type="date" name="HanhKhachNguoiLon[@i].NgaySinh" class="form-control" required />
+                </div>
+                <div class="form-group">
+                    <label>Chọn dịch vụ bảo hiểm:</label>
+                    <select name="HanhKhachNguoiLon[@i].BaoHiem" class="form-control">
+                        <option value="Không">Không</option>
+                        <option value="Bảo hiểm">Bảo hiểm</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Chọn kiện hành lý:</label>
+                    <select name="HanhKhachNguoiLon[@i].KienHanhLy" class="form-control">
+                        <option value="Không">Không</option>
+                        <option value="1 kiện">1 kiện</option>
+                        <option value="2 kiện">2 kiện</option>
+                        <option value="3 kiện">3 kiện</option>
+                    </select>
+                </div>
+            </fieldset>
+        }
+
+        <div class="section-title">Thông tin trẻ em</div>
+        @for (int i = 0; i < (int)Session["children"]; i++)
+        {
+            <fieldset class="fieldset">
+                <legend>Hành khách trẻ em @i</legend>
+                <div class="form-group">
+                    <label>Danh xưng:</label>
+                    <select name="HanhKhachTreEm[@i].DanhXung" class="form-control">
+                        <option value="Nam">Nam</option>
+                        <option value="Nữ">Nữ</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Tên đệm:</label>
+                    <input type="text" name="HanhKhachTreEm[@i].TenDem" class="form-control" placeholder="Nhập tên đệm" required />
+                </div>
+                <div class="form-group">
+                    <label>Tên:</label>
+                    <input type="text" name="HanhKhachTreEm[@i].Ten" class="form-control" placeholder="Nhập tên" required />
+                </div>
+                <div class="form-group">
+                    <label>Ngày sinh:</label>
+                    <input type="date" name="HanhKhachTreEm[@i].NgaySinh" class="form-control" required />
+                </div>
+                <div class="form-group">
+                    <label>Chọn dịch vụ bảo hiểm:</label>
+                    <select name="HanhKhachTreEm[@i].BaoHiem" class="form-control">
+                        <option value="Không">Không</option>
+                        <option value="Bảo hiểm">Bảo hiểm</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Chọn kiện hành lý:</label>
+                    <select name="HanhKhachTreEm[@i].KienHanhLy" class="form-control">
+                        <option value="Không">Không</option>
+                        <option value="1 kiện">1 kiện</option>
+                        <option value="2 kiện">2 kiện</option>
+                        <option value="3 kiện">3 kiện</option>
+                    </select>
+                </div>
+            </fieldset>
+        }
+
+        <div class="section-title">Thông tin trẻ em dưới 2 tuổi</div>
+        @for (int i = 0; i < (int)Session["infants"]; i++)
+        {
+            <fieldset class="fieldset">
+                <legend>Hành khách trẻ sơ sinh @i</legend>
+                <div class="form-group">
+                    <label>Danh xưng:</label>
+                    <select name="HanhKhachTreEmDuoi2[@i].DanhXung" class="form-control">
+                        <option value="Nam">Nam</option>
+                        <option value="Nữ">Nữ</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Tên đệm:</label>
+                    <input type="text" name="HanhKhachTreEmDuoi2[@i].TenDem" class="form-control" placeholder="Nhập tên đệm" required />
+                </div>
+                <div class="form-group">
+                    <label>Tên:</label>
+                    <input type="text" name="HanhKhachTreEmDuoi2[@i].Ten" class="form-control" placeholder="Nhập tên" required />
+                </div>
+                <div class="form-group">
+                    <label>Ngày sinh:</label>
+                    <input type="date" name="HanhKhachTreEmDuoi2[@i].NgaySinh" class="form-control" required />
+                </div>
+            </fieldset>
+        }
+
+        <button type="submit" class="btn-submit">Xác Nhận Thông Tin</button>
+    </div>
+</form>
